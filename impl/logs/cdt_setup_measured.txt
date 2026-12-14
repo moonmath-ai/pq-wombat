@@ -1,0 +1,7 @@
+# 2026-12-11T10:59:59Z host <vm> git 8a65d8a load 0.21 2.89 7.11
+MEAS pathwe_wq20s cdt191 sigma 5.30897e+06 n 84943489 table_bytes 2038643736 setup_s 8.861 chk 8d3ee95444ef2b31 peak_rss_kB 5310812 process_wall 0:08.86
+MEAS pathwe_k2a cdt191 sigma 251465 n 4023447 table_bytes 96562728 setup_s 0.384 chk 08b4b3fceafbe2ce peak_rss_kB 253496 process_wall 0:00.38
+MEAS pathwe_s30a cdt191 sigma 253214 n 4051432 table_bytes 97234368 setup_s 0.418 chk 9d8b412c2b81a116 peak_rss_kB 255220 process_wall 0:00.41
+MEAS pathwe_s50a cdt191 sigma 506429 n 8102863 table_bytes 194468712 setup_s 0.788 chk 40af900a17d5e2c2 peak_rss_kB 508472 process_wall 0:00.78
+MEAS pathwe_k4a cdt191 sigma 711251 n 11380023 table_bytes 273120552 setup_s 1.159 chk 26d57b04d5d28ea6 peak_rss_kB 713180 process_wall 0:01.15
+MEAS pathwe_wc20a cdt191 sigma 2.65448e+06 n 42471745 table_bytes 1019321880 setup_s 4.372 chk 7208f350ff0985ca peak_rss_kB 2656568 process_wall 0:04.37

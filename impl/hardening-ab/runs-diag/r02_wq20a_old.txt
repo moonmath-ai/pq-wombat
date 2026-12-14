@@ -1,0 +1,12 @@
+# ab_diag.sh run r02 set wq20a code old binary ca30bbd73561a19b cpu 2 start 2026-12-11T15:50:27Z load 1.10 1.03 1.01
+params: K=2 DEPTH=20 (N=1048576 leaves) R=5 d=256 q=268432897 (2^28.00) b=2^8 ell=4 sigma_e=16.0 sigma*=2^22.34 PC=20 PSTAR=6
+ciphertext: 487.9 KB (both OT messages)
+expand pp from seed (SHAKE128): 0.94 ms; expanded size 175 KB
+sparse mode: each target gets its own root over random sibling subtrees
+openings verify (and reject the flipped bit): yes
+admissibility: worst sigma_max / bound = 0.043 (admissible iff <= 1); check takes 1.6 ms per opening
+of which Gaussian error sampling: 7.786 ms
+Enc (both messages): 14.976 ms    Dec: 1.326 ms    witness NTT (cached): 1.379 ms
+noise: empirical std 5865637 (2^22.48), predicted 5849918 (2^22.48); max |noise| 24415310 = q/11.0
+decryption: 0 bit errors in 102400 decrypted bits; wrong-message bit error rate 0.499 (ideal 0.5)
+# end 2026-12-11T15:50:43Z exit 0 load 1.08 1.03 1.00

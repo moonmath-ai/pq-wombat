@@ -1,0 +1,37 @@
+# min over (beta, m) of 0.292 beta - log2 delta, one sieve call, delta = min(1, 2^(0.104 beta) eps); model output
+| instance | core-SVP (params.mlwe_bits) | trade-off min | beta | m | log2 delta at min | difference |
+|---|---|---|---|---|---|---|
+| main set 293 KB, N=2^20 (r=4, log q 24, sigma_chi* 3.77) | 137.24 | 136.79 | 468 | 1158 | -0.14 | -0.45 |
+| N=2^50 990 KB elLWE (r=4, log q 26, sigma_chi* 7.54) | 135.78 | 135.49 | 464 | 1213 | 0.00 | -0.29 |
+
+# every non-hinted row of paper_tables.txt (sample bound 3n, as params.py)
+| row | target | core-SVP | trade-off min | margin over target |
+|---|---|---|---|---|
+| elwe logN=10 | 132.32 | 137.24 | 136.79 | +4.47 |
+| elwe logN=20 | 133.32 | 137.24 | 136.79 | +3.47 |
+| elwe logN=30 | 133.91 | 137.24 | 136.79 | +2.88 |
+| elwe logN=40 | 134.32 | 135.78 | 135.49 | +1.17 |
+| elwe logN=50 | 134.64 | 135.78 | 135.49 | +0.85 |
+| elwe logN=12 | 132.58 | 137.24 | 136.79 | +4.21 |
+| elwe logN=16 | 133.00 | 137.24 | 136.79 | +3.79 |
+| elwe k=4 logN=20 | 132.32 | 135.78 | 135.49 | +3.17 |
+| elwe strong logN=20 | 133.32 | 182.50 | 181.92 | +48.60 |
+| elwe worstcase logN=20 | 133.32 | 138.70 | 138.70 | +5.38 |
+| elwe worstcase q128 | 157.39 | 161.77 | 161.18 | +3.79 |
+| elwe q128 logN=20 | 157.39 | 182.50 | 181.92 | +24.53 |
+| elwe worstcase q128 logN=50 | 159.14 | 161.77 | 161.18 | +2.04 |
+| elwe q128 logN=50 | 159.14 | 164.98 | 164.40 | +5.26 |
+| elwe worstcase logN=50 | 134.64 | 137.24 | 136.79 | +2.15 |
+| none logN=20 | 133.32 | 135.78 | 135.45 | +2.13 |
+| stat logN=20 | 133.32 | 133.74 | 133.45 | +0.13 |
+| stat logN=50 | 134.64 | 137.24 | 136.95 | +2.31 |
+| ablation stat b=2 N=2^50 | 134.64 | 135.78 | 135.78 | +1.14 |
+| ablation elwe b=2 N=2^50 | 134.64 | 166.44 | 166.15 | +31.51 |
+| ablation stat b=256 N=2^50 | 134.64 | 136.36 | 136.36 | +1.72 |
+| stat matched b=2 N=2^50 | 134.64 | 134.90 | 134.90 | +0.26 |
+| stat matched N=2^50 | 134.64 | 135.49 | 135.49 | +0.85 |
+| stat matched logN=20 | 133.32 | 133.44 | 133.44 | +0.12 |
+| rigorous worstcase logN=20 | 133.32 | 137.24 | 136.79 | +3.47 |
+| rigorous worstcase logN=50 | 134.64 | 138.12 | 137.82 | +3.18 |
+
+smallest margin of the trade-off minimum over the target, all reproduced rows: +0.12 bits

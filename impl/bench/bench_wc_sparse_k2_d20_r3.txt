@@ -1,0 +1,13 @@
+# host: Intel(R) Xeon(R) 6776P, hypervisor KVM, affinity 2, commit 0130c2dfe78d, binary f64af033c07e876b
+# bench3_run.sh 2026-12-11T21:51:01Z: sibling threads 2-3, load averages at start 0.38 0.53 0.75
+params: K=2 DEPTH=20 (N=1048576 leaves) R=5 d=256 q=536870401 (2^29.00) b=2^8 ell=4 sigma_e=8.0 sigma*=2^21.34 PC=19 PSTAR=4
+ciphertext: 463.4 KB (both OT messages)
+expand pp from seed (SHAKE128): 0.93 ms; expanded size 181 KB
+sparse mode: each target gets its own root over random sibling subtrees
+openings verify (and reject the flipped bit): yes
+admissibility: worst sigma_max / bound = 0.042 (admissible iff <= 1); check takes 1.6 ms per opening
+of which Gaussian error sampling: 4.625 ms
+Enc (both messages): 10.650 ms    Dec: 1.300 ms    witness NTT (cached): 1.337 ms
+noise: empirical std 13005088 (2^23.63), predicted 13072103 (2^23.64); max |noise| 50150398 = q/10.7
+decryption: 0 bit errors in 102400 decrypted bits; wrong-message bit error rate 0.504 (ideal 0.5)
+# bench3_run.sh 2026-12-11T21:51:11Z: exit 0, load averages at end 0.47 0.54 0.75

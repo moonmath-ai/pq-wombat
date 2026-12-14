@@ -1,0 +1,20 @@
+2026-12-11T21:46:30Z start commit 0130c2dfe78d, cpu 2; binaries: pathwe_k2a 341b69847e237efd; pathwe_s30a 9981f0b7890b0eb1; pathwe_k4a b2d9df391e64efcf; pathwe_s50a cc66387576495dd2; pathwe_wc20a f64af033c07e876b; pathwe_wq20a cc0a996eb9eaab52
+2026-12-11T21:46:45Z GATE passed: load 0.08 0.57 0.82
+2026-12-11T21:46:45Z bench_k2_d20_r3: start pathwe_k2a (load 0.08 0.57 0.82)
+2026-12-11T21:47:48Z bench_k2_d20_r3: done; load 0.69 0.66 0.84; sibling cpu3 busy 0.000, other cpus busy 0.002
+2026-12-11T21:48:33Z GATE passed: load 0.32 0.56 0.79
+2026-12-11T21:48:33Z bench_sparse_k2_d30_r3: start pathwe_s30a (load 0.32 0.56 0.79)
+2026-12-11T21:48:38Z bench_sparse_k2_d30_r3: done; load 0.38 0.57 0.80; sibling cpu3 busy 0.004, other cpus busy 0.004
+2026-12-11T21:48:53Z GATE passed: load 0.29 0.54 0.78
+2026-12-11T21:48:53Z bench_k4_d10_r3: start pathwe_k4a (load 0.29 0.54 0.78)
+2026-12-11T21:49:46Z bench_k4_d10_r3: done; load 0.72 0.62 0.80; sibling cpu3 busy 0.002, other cpus busy 0.003
+2026-12-11T21:50:31Z GATE passed: load 0.34 0.53 0.76
+2026-12-11T21:50:31Z bench_sparse_k2_d50_r3: start pathwe_s50a (load 0.34 0.53 0.76)
+2026-12-11T21:50:46Z bench_sparse_k2_d50_r3: done; load 0.48 0.56 0.76; sibling cpu3 busy 0.001, other cpus busy 0.002
+2026-12-11T21:51:01Z GATE passed: load 0.38 0.53 0.75
+2026-12-11T21:51:01Z bench_wc_sparse_k2_d20_r3: start pathwe_wc20a (load 0.38 0.53 0.75)
+2026-12-11T21:51:11Z bench_wc_sparse_k2_d20_r3: done; load 0.47 0.54 0.75; sibling cpu3 busy 0.000, other cpus busy 0.002
+2026-12-11T21:51:26Z GATE passed: load 0.37 0.52 0.74
+2026-12-11T21:51:26Z bench_wcq128_sparse_k2_d20_r3: start pathwe_wq20a (load 0.37 0.52 0.74)
+2026-12-11T21:51:42Z bench_wcq128_sparse_k2_d20_r3: done; load 0.51 0.54 0.74; sibling cpu3 busy 0.001, other cpus busy 0.002
+2026-12-11T22:11:11Z session end (session window: first start to this line)

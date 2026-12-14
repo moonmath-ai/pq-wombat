@@ -1,0 +1,13 @@
+# ab_timing.sh run r06 set s50a code old commit cb9f958 binary 14734b201b77f575 cpu 2 order 'new old'
+# start 2026-12-11T15:37:24Z load averages 1.00 1.00 1.00
+params: K=2 DEPTH=50 (N=1125899906842624 leaves) R=4 d=256 q=67104769 (2^26.00) b=2^8 ell=4 sigma_e=16.0 sigma*=2^18.95 PC=20 PSTAR=4
+ciphertext: 990.2 KB (both OT messages)
+expand pp from seed (SHAKE128): 0.59 ms; expanded size 104 KB
+sparse mode: each target gets its own root over random sibling subtrees
+openings verify (and reject the flipped bit): yes
+admissibility: worst sigma_max / bound = 0.424 (admissible iff <= 1); check takes 3.2 ms per opening
+of which Gaussian error sampling: 15.611 ms
+Enc (both messages): 28.990 ms    Dec: 2.737 ms    witness NTT (cached): 2.828 ms
+noise: empirical std 1644126 (2^20.65), predicted 1642696 (2^20.65); max |noise| 6845980 = q/9.8
+decryption: 0 bit errors in 102400 decrypted bits; wrong-message bit error rate 0.499 (ideal 0.5)
+# end 2026-12-11T15:37:40Z exit 0 load averages 1.00 1.00 1.00; sibling cpu3 busy 0.000, other cpus busy 0.002

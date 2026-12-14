@@ -1,0 +1,20 @@
+pathwe_k2a: elwe logN=20: k=2 b=256 sig=8 r=4 logq=24 D=20 p=20,6 ct=292.88KB lwe=137.24 target=133.32 sigstar=2^17.938931 C_adm=11.7607 (delta_dig <= 2^-134.25)
+DEFS_pathwe_k2a := -DK=2 -DDEPTH=20 -DR=4 -DLOGQ=24 -DLOGB=8 -DSIGMA_E=8.0 -DLOG_SIGMA_STAR=17.94 -DPC=20 -DPSTAR=6 -DADM_C=11.7607
+pathwe_s30a: elwe logN=30: k=2 b=256 sig=8 r=4 logq=24 D=30 p=22,8 ct=487.25KB lwe=137.24 target=133.91 sigstar=2^17.941313 C_adm=11.7996 (delta_dig <= 2^-134.86)
+DEFS_pathwe_s30a := -DK=2 -DDEPTH=30 -DSPARSE -DR=4 -DLOGQ=24 -DLOGB=8 -DSIGMA_E=8.0 -DLOG_SIGMA_STAR=17.95 -DPC=22 -DPSTAR=8 -DADM_C=11.7996
+pathwe_s50a: elwe logN=50: k=2 b=256 sig=16 r=4 logq=26 D=50 p=20,4 ct=990.25KB lwe=135.78 target=134.64 sigstar=2^18.940339 C_adm=8.8377 (delta_dig <= 2^-135.61)
+DEFS_pathwe_s50a := -DK=2 -DDEPTH=50 -DSPARSE -DR=4 -DLOGQ=26 -DLOGB=8 -DSIGMA_E=16.0 -DLOG_SIGMA_STAR=18.95 -DPC=20 -DPSTAR=4 -DADM_C=8.8377
+pathwe_k4a: elwe k=4 logN=20: k=4 b=256 sig=16 r=4 logq=26 D=10 p=19,5 ct=370.81KB lwe=135.78 target=132.32 sigstar=2^19.434697 C_adm=8.7689 (delta_dig <= 2^-134.17)
+DEFS_pathwe_k4a := -DK=4 -DDEPTH=10 -DR=4 -DLOGQ=26 -DLOGB=8 -DSIGMA_E=16.0 -DLOG_SIGMA_STAR=19.44 -DPC=19 -DPSTAR=5 -DADM_C=8.7689
+lot_sha10: elwe logN=10: k=2 b=256 sig=8 r=4 logq=24 D=10 p=19,5 ct=135.69KB lwe=137.24 target=132.32 sigstar=2^17.934701 C_adm=11.6919 (delta_dig <= 2^-133.17)
+DEFS_lot_sha10 := -DK=2 -DDEPTH=10 -DR=4 -DLOGQ=24 -DLOGB=8 -DSIGMA_E=8.0 -DLOG_SIGMA_STAR=17.94 -DPC=19 -DPSTAR=5 -DADM_C=11.6919
+lot_sha12: elwe logN=12: k=2 b=256 sig=8 r=4 logq=24 D=12 p=19,6 ct=164.25KB lwe=137.24 target=132.58 sigstar=2^17.935839 C_adm=11.7104 (delta_dig <= 2^-133.46)
+DEFS_lot_sha12 := -DK=2 -DDEPTH=12 -DR=4 -DLOGQ=24 -DLOGB=8 -DSIGMA_E=8.0 -DLOG_SIGMA_STAR=17.94 -DPC=19 -DPSTAR=6 -DADM_C=11.7104
+lot_sha16: elwe logN=16: k=2 b=256 sig=8 r=4 logq=24 D=16 p=20,5 ct=232.81KB lwe=137.24 target=133.00 sigstar=2^17.937596 C_adm=11.7389 (delta_dig <= 2^-133.91)
+DEFS_lot_sha16 := -DK=2 -DDEPTH=16 -DR=4 -DLOGQ=24 -DLOGB=8 -DSIGMA_E=8.0 -DLOG_SIGMA_STAR=17.94 -DPC=20 -DPSTAR=5 -DADM_C=11.7389
+lot_sha20: elwe logN=20: k=2 b=256 sig=8 r=4 logq=24 D=20 p=20,6 ct=292.88KB lwe=137.24 target=133.32 sigstar=2^17.938931 C_adm=11.7607 (delta_dig <= 2^-134.25)
+DEFS_lot_sha20 := -DK=2 -DDEPTH=20 -DR=4 -DLOGQ=24 -DLOGB=8 -DSIGMA_E=8.0 -DLOG_SIGMA_STAR=17.94 -DPC=20 -DPSTAR=6 -DADM_C=11.7607
+pathwe_wc20a: elwe worstcase logN=20: k=2 b=256 sig=8 r=5 logq=29 D=20 p=19,4 ct=463.38KB lwe=138.70 target=133.32 sigstar=2^21.333155 C_worstcase=780.03
+DEFS_pathwe_wc20a := -DK=2 -DDEPTH=20 -DSPARSE -DR=5 -DLOGQ=29 -DLOGB=8 -DSIGMA_E=8.0 -DLOG_SIGMA_STAR=21.34 -DPC=19 -DPSTAR=4 -DADM_C=780.03
+pathwe_wq20a: elwe worstcase q128: k=2 b=256 sig=16 r=5 logq=28 D=20 p=20,6 ct=487.88KB lwe=161.77 target=157.39 sigstar=2^22.333155 C_worstcase=780.03
+DEFS_pathwe_wq20a := -DK=2 -DDEPTH=20 -DSPARSE -DR=5 -DLOGQ=28 -DLOGB=8 -DSIGMA_E=16.0 -DLOG_SIGMA_STAR=22.34 -DPC=20 -DPSTAR=6 -DADM_C=780.03

@@ -1,0 +1,12 @@
+# ab_diag.sh run r01 set k2a code v2 binary 9adaf289bd4c802c cpu 2 start 2026-12-11T15:47:53Z load 1.11 1.00 0.99
+params: K=2 DEPTH=20 (N=1048576 leaves) R=4 d=256 q=16770049 (2^24.00) b=2^8 ell=3 sigma_e=8.0 sigma*=2^17.94 PC=20 PSTAR=6
+ciphertext: 292.9 KB (both OT messages)
+expand pp from seed (SHAKE128): 0.34 ms; expanded size 72 KB
+digest of 1048576-bit database: 61.92 s (59.05 us per internal node)
+openings verify (and reject the flipped bit): yes
+admissibility: worst sigma_max / bound = 0.423 (admissible iff <= 1); check takes 1.0 ms per opening
+of which Gaussian error sampling: 2.780 ms
+Enc (both messages): 6.346 ms    Dec: 0.766 ms    witness NTT (cached): 0.798 ms
+noise: empirical std 349379 (2^18.41), predicted 351572 (2^18.42); max |noise| 1508791 = q/11.1
+decryption: 0 bit errors in 102400 decrypted bits; wrong-message bit error rate 0.499 (ideal 0.5)
+# end 2026-12-11T15:48:59Z exit 0 load 1.03 1.00 1.00

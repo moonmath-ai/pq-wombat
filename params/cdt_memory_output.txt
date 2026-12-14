@@ -1,0 +1,14 @@
+# CDT table memory per configuration: MEMORY MODEL from impl/Makefile and the table layout of impl/pathwe.c
+# (not a measurement; impl/measure_cdt_setup.sh measures set-up time and peak RSS)
+| configuration | tables (sigma: entries) | largest table | resident (all tables) | set-up peak |
+|---|---|---|---|---|
+| pathwe_k2a | sigma_e 8: 129; sigma* 251465: 4,023,447 | sigma* (92.09 MiB) | 92.09 MiB (96,565,824 B) | 245.57 MiB (257,503,704 B) |
+| pathwe_s30a | sigma_e 8: 129; sigma* 253214: 4,051,432 | sigma* (92.73 MiB) | 92.73 MiB (97,237,464 B) | 247.28 MiB (259,294,744 B) |
+| pathwe_s50a | sigma_e 16: 257; sigma* 506429: 8,102,863 | sigma* (185.46 MiB) | 185.47 MiB (194,474,880 B) | 494.57 MiB (518,589,400 B) |
+| pathwe_k4a | sigma_e 16: 257; sigma* 711251: 11,380,023 | sigma* (260.47 MiB) | 260.47 MiB (273,126,720 B) | 694.59 MiB (728,327,640 B) |
+| pathwe_wc20a | sigma_e 8: 129; sigma* 2.65448e+06: 42,471,745 | sigma* (972.10 MiB) | 972.10 MiB (1,019,324,976 B) | 2.53 GiB (2,718,194,776 B) |
+| pathwe_wq20a | sigma_e 16: 257; sigma* 5.30897e+06: 84,943,489 | sigma* (1.90 GiB) | 1.90 GiB (2,038,649,904 B) | 5.06 GiB (5,436,389,464 B) |
+| lot_sha10 | sigma_e 8: 129; sigma* 251465: 4,023,447 | sigma* (92.09 MiB) | 92.09 MiB (96,565,824 B) | 245.57 MiB (257,503,704 B) |
+| lot_sha12 | sigma_e 8: 129; sigma* 251465: 4,023,447 | sigma* (92.09 MiB) | 92.09 MiB (96,565,824 B) | 245.57 MiB (257,503,704 B) |
+| lot_sha16 | sigma_e 8: 129; sigma* 251465: 4,023,447 | sigma* (92.09 MiB) | 92.09 MiB (96,565,824 B) | 245.57 MiB (257,503,704 B) |
+| lot_sha20 | sigma_e 8: 129; sigma* 251465: 4,023,447 | sigma* (92.09 MiB) | 92.09 MiB (96,565,824 B) | 245.57 MiB (257,503,704 B) |

@@ -1,0 +1,13 @@
+# ab_timing.sh run r02 set wq20a code old commit cb9f958 binary ca30bbd73561a19b cpu 2 order 'new old'
+# start 2026-12-11T15:07:20Z load averages 1.05 1.02 0.71
+params: K=2 DEPTH=20 (N=1048576 leaves) R=5 d=256 q=268432897 (2^28.00) b=2^8 ell=4 sigma_e=16.0 sigma*=2^22.34 PC=20 PSTAR=6
+ciphertext: 487.9 KB (both OT messages)
+expand pp from seed (SHAKE128): 0.96 ms; expanded size 175 KB
+sparse mode: each target gets its own root over random sibling subtrees
+openings verify (and reject the flipped bit): yes
+admissibility: worst sigma_max / bound = 0.044 (admissible iff <= 1); check takes 1.6 ms per opening
+of which Gaussian error sampling: 7.823 ms
+Enc (both messages): 14.977 ms    Dec: 1.328 ms    witness NTT (cached): 1.377 ms
+noise: empirical std 5836307 (2^22.48), predicted 5837801 (2^22.48); max |noise| 28966964 = q/9.3
+decryption: 0 bit errors in 102400 decrypted bits; wrong-message bit error rate 0.502 (ideal 0.5)
+# end 2026-12-11T15:07:36Z exit 0 load averages 1.11 1.03 0.72; sibling cpu3 busy 0.001, other cpus busy 0.002

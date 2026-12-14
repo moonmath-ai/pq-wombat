@@ -1,0 +1,28 @@
+# equivalence of the released C sources with the development sources at 69fdfbe (last change of the C sources)
+# cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; Linux x86_64; flags: -O3 -std=gnu17 -ffp-contract=off -march=native -DUSE_BARRETT <configuration -D values>
+# preprocessed: cc -E -P token streams equal; object: cc -c output byte-identical; run: outputs under a fixed
+# getentropy stream (LD_PRELOAD shim, PQW_FIXED_ENTROPY=7) equal (benchmark binaries: --kat and the WE_QUICK
+# run with timings masked; libraries: digest, openings, 8 sender messages, receiver outputs, lot_verify of
+# honest and forged openings, lot_admissible)
+pathwe_k2a: preprocessed ok, object ok, run ok (--kat e55e20fc283b9e25, quick run 2d15e1d0186eacb7)
+pathwe_k4a: preprocessed ok, object ok, run ok (--kat c78b0f5b12096c32, quick run 65405dcf7aacfa6c)
+pathwe_s30a: preprocessed ok, object ok, run ok (--kat 0b190fbebffcaea0, quick run bc4148c6e9928412)
+pathwe_s50a: preprocessed ok, object ok, run ok (--kat d306c5b1cb907c3e, quick run 11343f66e923d746)
+pathwe_wc20a: preprocessed ok, object ok, run ok (--kat 4bf8ee8298fd2323, quick run skip)
+pathwe_wq20a: preprocessed ok, object ok, run ok (--kat bd357d28da29146f, quick run skip)
+liblot_sha10: preprocessed ok, object ok, run ok (c5df5583b573d33a; control with another entropy stream 3e2cb527cfee9f80), LOT_TEST build ok
+liblot_sha12: preprocessed ok, object ok, run ok (a2cdff0455d63ed3; control with another entropy stream c75e4e7cd676d716), LOT_TEST build ok
+liblot_sha16: preprocessed ok, object ok, run ok (skip; control with another entropy stream skip), LOT_TEST build ok
+liblot_sha20: preprocessed ok, object ok, run ok (skip; control with another entropy stream skip), LOT_TEST build ok
+rngtest.c: preprocessed ok, object ok
+cdt_test.c: preprocessed ok, object ok
+cdt_setup.c: preprocessed ok, object ok
+lotlib.c with -DRNG_CHACHA20 (sha10): preprocessed ok
+lotlib.c with -DPQW_TEST -DPQW_TEST_SHAKE_FAULT -DLOT_TEST (sha10): preprocessed ok
+pathwe_k2a built by the release Makefile: sha256 341b69847e237efd, equal to the binary of bench_k2_d20_r3.txt
+pathwe_k4a built by the release Makefile: sha256 b2d9df391e64efcf, equal to the binary of bench_k4_d10_r3.txt
+pathwe_s30a built by the release Makefile: sha256 9981f0b7890b0eb1, equal to the binary of bench_sparse_k2_d30_r3.txt
+pathwe_s50a built by the release Makefile: sha256 cc66387576495dd2, equal to the binary of bench_sparse_k2_d50_r3.txt
+pathwe_wc20a built by the release Makefile: sha256 f64af033c07e876b, equal to the binary of bench_wc_sparse_k2_d20_r3.txt
+pathwe_wq20a built by the release Makefile: sha256 cc0a996eb9eaab52, equal to the binary of bench_wcq128_sparse_k2_d20_r3.txt
+# 0 failure(s)

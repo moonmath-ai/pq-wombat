@@ -1,0 +1,16 @@
+# build outputs
+impl/build/
+build/
+*.o
+*.so
+*.dylib
+__pycache__/
+*.pyc
+# scratch of params/make_tables.py --cache and the estimator cross-check
+params/mt_cache/
+params/crosscheck_r3_cache.json
+params/crosscheck_r3_only_cache.json
+.DS_Store
+params/regen/
+# written by impl/hardening-ab/ab_analyze.py when run directly
+impl/hardening-ab/summary.json

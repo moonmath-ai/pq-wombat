@@ -1,0 +1,13 @@
+# ab_timing.sh run r04 set k4a code old commit cb9f958 binary b095e5a45a09474c cpu 2 order 'new old'
+# start 2026-12-11T15:25:44Z load averages 1.02 1.05 0.98
+params: K=4 DEPTH=10 (N=1048576 leaves) R=4 d=256 q=67104769 (2^26.00) b=2^8 ell=4 sigma_e=16.0 sigma*=2^19.44 PC=19 PSTAR=5
+ciphertext: 370.8 KB (both OT messages)
+expand pp from seed (SHAKE128): 1.22 ms; expanded size 208 KB
+digest of 1048576-bit database: 48.70 s (139.33 us per internal node)
+openings verify (and reject the flipped bit): yes
+admissibility: worst sigma_max / bound = 0.380 (admissible iff <= 1); check takes 1.2 ms per opening
+of which Gaussian error sampling: 6.036 ms
+Enc (both messages): 11.502 ms    Dec: 1.055 ms    witness NTT (cached): 1.113 ms
+noise: empirical std 1358007 (2^20.37), predicted 1351789 (2^20.37); max |noise| 6133913 = q/10.9
+decryption: 0 bit errors in 102400 decrypted bits; wrong-message bit error rate 0.502 (ideal 0.5)
+# end 2026-12-11T15:26:40Z exit 0 load averages 1.06 1.05 0.99; sibling cpu3 busy 0.000, other cpus busy 0.002

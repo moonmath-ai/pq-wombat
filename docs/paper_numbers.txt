@@ -1,0 +1,83 @@
+# Numbers of the paper from the logs of this repository (tools/paper_numbers.py). Model outputs and
+# measurements are labelled; measurements: Intel Xeon 6776P (KVM guest), one core, see REPRODUCING.md.
+
+## tab:main (model output: params/paper_tables.txt)
+N     D   (p, p*)  ct KB  Enc mults  Dec mults  lambda_comp
+2^10  10  (19, 5)  136    0.52M      0.29M      133.9
+2^20  20  (20, 6)  293    1.05M      0.60M      132.9
+2^30  30  (22, 8)  487    1.59M      0.91M      132.3
+2^40  40  (20, 4)  790    2.77M      1.62M      130.5
+2^50  50  (20, 4)  990    3.47M      2.03M      130.1
+
+## tab:variants, N = 2^20 (model output: params/paper_tables.txt)
+regime                                   k   b     r   log q  sigma_chi  ct KB  CRS
+elLWE (thm:security)                     2   2^8   4   24     8          293    --
+elLWE, arity 4                           4   2^8   4   26     16         371    --
+elLWE, quantum-128                       2   2^8   5   24     8          384    --
+elLWE, worst-case spectral bound         2   2^8   5   29     8          463    --
+elLWE, worst-case, quantum-128 (main)    2   2^8   5   28     16         488    --
+elLWE, heuristic-free (not implemented)  2   2^4   4   24     8          498    --
+statistical flooding, kappa_s=40         2   2^12  14  82     16         2986   --
+statistical flooding, kappa_s=133.3      2   2^16  33  176    1          13272  --
+no flooding, no proof (floor)            2   2^4   3   19     4          275    --
+hinted, k=32, elLWE                      32  2^4   9   44     8          909    6.2 GiB
+hinted, k=32, flooding                   32  2^8   20  100    1          4043   78.9 GiB
+
+## tab:ablation, N = 2^50, k = 2 (model output: params/paper_tables.txt)
+proof technique, gadget base    b      ct KB
+flooding kappa_s=40, b=2        2      46332
+flooding kappa_s=40, b=2^8      256    9096
+flooding kappa_s=40, best b     4096   8121
+flooding kappa_s=134.6, b=2     2      273909
+flooding kappa_s=134.6, best b  65536  36754
+elLWE, b=2                      2      3639
+elLWE, b=2^8                    256    990
+
+## tab:crosscheck (model output: params/crosscheck_r3_output.txt, lattice estimator 67e4e7d)
+parameter set                       n     log q  sigma_chi*  ours  uSVP   dual-hybrid  full   quantum  target
+compact, N=2^20 (293 KB)            1024  24     3.77        137   137.2  138.0        160.9  124      133.3
+compact, N=2^50 (990 KB)            1024  26     7.54        136   136.1  138.2        159.8  123      134.6
+worst-case spectral bound (463 KB)  1280  29     3.77        139   139.0  139.6        163.4  126      133.3
+compact, quantum-128 (384 KB)       1280  24     3.77        182   182.8  181.9        --     165      157.4 (and 0.247 beta >= 133.3)
+worst-case, quantum-128 (488 KB)    1280  28     7.54        162   161.8  163.8        --     146      157.4 (and 0.247 beta >= 133.3)
+flooding, kappa_s=40                3584  82     16.00       134   133.7  134.6        --     121      133.3
+flooding, kappa_s=133.3             8448  176    1.00        133   133.4  133.2        --     120      133.3
+quantum exponents 0.265/0.2563/0.247 at the cheapest core-SVP block size:
+  compact, N=2^20 (293 KB): 124/120/116
+  compact, N=2^50 (990 KB): 123/119/115
+  worst-case spectral bound (463 KB): 126/121/117
+  compact, quantum-128 (384 KB): 165/159/153
+  worst-case, quantum-128 (488 KB): 146/141/136
+
+## tab:bench (measurements: impl/bench/*.txt)
+setting                               N     ct KB  digest s  Enc ms  Dec ms  noise meas./pred.  max |nu|  adm. ratio
+full, k=2                             2^20  292.9  59.8      6.28    0.74    2^18.42/2^18.42    q/9.7     0.412
+full, k=4                             2^20  370.8  46.1      11.26   1.01    2^20.38/2^20.37    q/11.1    0.388
+sparse, k=2                           2^30  487.2  --        9.31    1.14    2^18.45/2^18.44    q/9.0     0.424
+sparse, k=2                           2^50  990.2  --        28.74   2.65    2^20.64/2^20.65    q/11.1    0.421
+sparse, k=2, worst-case               2^20  463.4  --        10.65   1.30    2^23.63/2^23.64    q/10.7    0.042
+sparse, k=2, worst-case, quantum-128  2^20  487.9  --        14.75   1.29    2^22.48/2^22.48    q/9.9     0.042
+bit errors: 0 in ['102400'] bits per run; unchosen-message BER 49.8-50.4%; parameter expansion 0.34-1.19 ms
+first decryption, compact 2^20 set: Dec 0.74 + NTT 0.78 + admissibility 0.9 = 2.4 ms; admissibility check at depth 50: 3.1 ms
+Gaussian sampling within Enc at D=50: 15.49 of 28.74 ms
+worst honest opening: 0.424 of beta_sp (compact sets), 0.042 (worst-case sets)
+benchmark session (impl/logs/bench_session.log): one-minute load at start 0.08-0.38, at the end of a run at most 0.72
+
+## sec:impl, sampling tables (model: params/cdt_memory_output.txt; measured: impl/logs/cdt_setup_measured.txt)
+pathwe_k2a: table of sigma* 92.09 MiB resident (model); set-up peak RSS 247.6 MB, set-up 0.38 s (measured as pathwe_k2a)
+pathwe_s50a: table of sigma* 185.46 MiB resident (model); set-up peak RSS 496.6 MB, set-up 0.79 s (measured as pathwe_s50a)
+pathwe_wc20a: table of sigma* 972.10 MiB resident (model); set-up peak RSS 2.53 GB, set-up 4.37 s (measured as pathwe_wc20a)
+pathwe_wq20a: table of sigma* 1.90 GiB resident (model); set-up peak RSS 5.06 GB, set-up 8.86 s (measured as pathwe_wq20s)
+one-minute load average of the set-up measurements: 0.21
+
+## sec:impl, hardening ablation (params/hardening_ab_described.json from impl/hardening-ab/runs)
+5 sets x [6] pairs; run-to-run std of Enc at most 0.6%; per set Enc -2.1 to +4.3%, Dec -2.6 to -0.1%
+pooled: Enc +1.2% (95% 0.9 to 1.4), Dec -1.6% (95% -1.7 to -1.4); bound on Enc 1.5% on average, 5.4% on any set
+diagnostic builds (undo only the wiping / only the reduction change): Enc -3.5 to +4.3%, error sampling -36 to +44%
+
+## other model outputs quoted in the paper
+dual attack, low advantage (params/dual_tradeoff_output.txt): smallest margin of the trade-off minimum over the target, all reproduced rows: +0.12 bits
+  | main set 293 KB, N=2^20 (r=4, log q 24, sigma_chi* 3.77) | 137.24 | 136.79 | 468 | 1158 | -0.14 | -0.45 |
+  | N=2^50 990 KB elLWE (r=4, log q 26, sigma_chi* 7.54) | 135.78 | 135.49 | 464 | 1213 | 0.00 | -0.29 |
+LSW25 sampling error (params/lsw25_sampling_output.txt): WORST log2 eps' = -289.0  (paper: eps' <= 2^-286)
+known answers in the development repository (impl/logs/kat_development_run.log): PASS K1: 201 golden-vector checks on 21 pathwe_* binaries, 244 on 20 lot_* libraries

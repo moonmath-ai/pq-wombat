@@ -1,0 +1,20 @@
+# Theta_0 >= 5.0000 s_eta^2, s_min(Theta_01) >= 3.0000 s_eta^2 (c_e^2 = 8, c_f^2 >= 11.25 beta_lk^2)
+elwe logN=10                 sigma_chi=8 s_eta=6.684 n=7168 log2 eps' = -289.9
+elwe logN=20                 sigma_chi=8 s_eta=6.684 n=7168 log2 eps' = -289.9
+elwe logN=30                 sigma_chi=8 s_eta=6.684 n=7168 log2 eps' = -289.9
+elwe logN=40                 sigma_chi=16 s_eta=13.369 n=9216 log2 eps' = -1200.9
+elwe logN=50                 sigma_chi=16 s_eta=13.369 n=9216 log2 eps' = -1200.9
+elwe logN=12                 sigma_chi=8 s_eta=6.684 n=7168 log2 eps' = -289.9
+elwe logN=16                 sigma_chi=8 s_eta=6.684 n=7168 log2 eps' = -289.9
+elwe                         sigma_chi=16 s_eta=13.369 n=17408 log2 eps' = -1199.9
+elwe strong logN=20          sigma_chi=8 s_eta=6.684 n=8960 log2 eps' = -289.6
+elwe worstcase logN=20       sigma_chi=8 s_eta=6.684 n=11520 log2 eps' = -289.3
+elwe worstcase q128          sigma_chi=16 s_eta=13.369 n=11520 log2 eps' = -1200.5
+elwe q128 logN=20            sigma_chi=8 s_eta=6.684 n=8960 log2 eps' = -289.6
+elwe worstcase q128 logN=50  sigma_chi=16 s_eta=13.369 n=11520 log2 eps' = -1200.5
+elwe q128 logN=50            sigma_chi=16 s_eta=13.369 n=13312 log2 eps' = -1200.3
+elwe worstcase logN=50       sigma_chi=8 s_eta=6.684 n=13312 log2 eps' = -289.0
+rigorous worstcase logN=20   sigma_chi=8 s_eta=6.684 n=13312 log2 eps' = -289.0
+rigorous worstcase logN=50   sigma_chi=16 s_eta=13.369 n=11520 log2 eps' = -1200.5
+WORST log2 eps' = -289.0  (paper: eps' <= 2^-286)
+bound at n = 44,032, sigma_chi = 8: log2 eps' = -287.3

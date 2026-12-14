@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Independent Python reference for the known answers of PQ-WOMBAT (semi-honest sets): the canonical parameter string
+P, par_id, seed_crs and the first public-matrix coefficients, from the -D values of impl/Makefile.
+
+The reference was written from the specification of these derivations, without reading impl/pathwe.c or
+impl/lotlib.c, so that the known answers of impl/kat.txt and their comparison with the C code are independent checks.
+Standard library only.
+
+    python3 kat_ref.py                    print the known answers of every configuration of impl/Makefile
+    python3 kat_ref.py --write-kat FILE   write them to FILE (impl/kat.txt is this output)
+
+Derivations (tag(s) = ASCII s followed by one zero byte; integers little-endian):
+    par_id   = SHAKE128(tag("PQ-WOMBAT/par/v1") || P, 32 bytes)
+    seed_crs = SHAKE128(tag("PQ-WOMBAT/crs/v1") || par_id || u16 len(label) || label, 32 bytes)
+    A[j][t][u] (NTT domain): rejection sampling of SHAKE128(tag("PQ-WOMBAT/A/v1") || seed_crs || u8 j || u8 t || u16 u)
+The benchmark binaries use the label "pathwe/bench". SPDX-License-Identifier: MIT
+"""
+import argparse
+import hashlib
+import re
+import struct
+import sys
+from pathlib import Path
+
+N_POLY = 256
+
+
+def tag(name: str) -> bytes:
+    return name.encode("ascii") + b"\x00"
+
+
+def shake128(data: bytes, outlen: int) -> bytes:
+    return hashlib.shake_128(data).digest(outlen)
+
+
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if n == p:
+            return True
+        if n % p == 0:
+            return False
+    d, s = n - 1, 0
+    while (d & 1) == 0:
+        d >>= 1
+        s += 1
+    for a in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if a >= n:
+            continue
+        x = pow(a, d, n)
+        if x == 1 or x == n - 1:
+            continue
+        for _ in range(s - 1):
+            x = (x * x) % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def largest_ntt_prime(logq: int) -> int:
+    q = (1 << logq) - 511  # largest integer = 1 mod 512 below 2^logq
+    while not is_prime(q):
+        q -= 512
+    return q
+
+
+def build_param_string(cfg: dict) -> str:
+    """Canonical parameter string P of a semi-honest set. Its format is shared with modes of the development code that
+    are not part of this release: their fields are "-"."""
+    K = int(cfg.get("K", 2))
+    DEPTH = int(cfg.get("DEPTH", 20))
+    R = int(cfg.get("R", 4))
+    LOGQ = int(cfg.get("LOGQ", 24))
+    Q = largest_ntt_prime(LOGQ)
+    LOGB = int(cfg.get("LOGB", 8))
+    SIGMA_E = str(cfg.get("SIGMA_E", "8.0"))
+    return ";".join([
+        "ver=PQ-WOMBAT/B2", "mode=sh", f"K={K}", f"DEPTH={DEPTH}", f"R={R}", f"LOGQ={LOGQ}", f"Q={Q}", f"LOGB={LOGB}",
+        "LOGBT=-", "MR=-", "RT=-", f"PC={cfg['PC']}", f"PSTAR={cfg['PSTAR']}", "NK=-", "PADB=-", f"SIGMA_E={SIGMA_E}",
+        f"LOG_SIGMA_STAR={cfg['LOG_SIGMA_STAR']}", f"ADM_C={cfg['ADM_C']}", "SIGMA_R=-", "PTG_BITS=-", "EPS_GRID=-",
+        "EPS1=-", "EPSS=-", "CDT_SALT=-",
+    ])
+
+
+def compute_par_id(param_str: str) -> bytes:
+    return shake128(tag("PQ-WOMBAT/par/v1") + param_str.encode("ascii"), 32)
+
+
+def compute_seed_crs(par_id: bytes, label: bytes) -> bytes:
+    assert len(par_id) == 32 and len(label) <= 0xFFFF
+    return shake128(tag("PQ-WOMBAT/crs/v1") + par_id + struct.pack("<H", len(label)) + label, 32)
+
+
+def sample_uniform_coeffs(seed_input: bytes, count: int, logq: int, q: int) -> list:
+    """Rejection sampler: read B=ceil(logq/8) LE bytes, mask to logq bits, accept < q."""
+    B = (logq + 7) // 8
+    mask = (1 << logq) - 1
+    n_bytes = max(4096, count * B * 3)
+    while True:
+        stream = shake128(seed_input, n_bytes)
+        out, pos = [], 0
+        while len(out) < count and pos + B <= len(stream):
+            v = int.from_bytes(stream[pos : pos + B], "little") & mask
+            pos += B
+            if v < q:
+                out.append(v)
+        if len(out) == count:
+            return out
+        n_bytes *= 2
+
+
+def sample_A_poly(seed_crs: bytes, j: int, t: int, u: int, logq: int, q: int) -> list:
+    return sample_uniform_coeffs(tag("PQ-WOMBAT/A/v1") + seed_crs + struct.pack("<BBH", j, t, u), N_POLY, logq, q)
+
+
+def parse_makefile_defs(makefile_path: Path) -> dict:
+    """DEFS_pathwe_* and DEFS_lot_* lines of impl/Makefile -> {name: {macro: value}}."""
+    cfgs = {}
+    for m in re.finditer(r"^DEFS_(pathwe_\w+|lot_\w+)\s*:=\s*(.+)$", makefile_path.read_text(), re.M):
+        d = {}
+        for tok in m.group(2).split():
+            if tok.startswith("-D"):
+                k, _, v = tok[2:].partition("=")
+                d[k] = v if v else "1"
+        cfgs[m.group(1)] = d
+    return cfgs
+
+
+def generate_kats(makefile_path: Path) -> str:
+    cfgs = parse_makefile_defs(makefile_path)
+    lines = ["# PQ-WOMBAT known answers (semi-honest sets), generated by the independent reference kat_ref.py"]
+    for name in sorted(cfgs):
+        cfg = cfgs[name]
+        P = build_param_string(cfg)
+        par_id = compute_par_id(P)
+        LOGQ = int(cfg.get("LOGQ", 24))
+        Q = largest_ntt_prime(LOGQ)
+        lines.append(f"\n[{name}]")
+        lines.append(f"P={P}")
+        lines.append(f"par_id={par_id.hex()}")
+        for lbl_name, lbl in (("empty", b""), ("bench", b"pathwe/bench")):
+            lines.append(f"seed_crs[{lbl_name}]={compute_seed_crs(par_id, lbl).hex()}")
+        a0 = sample_A_poly(compute_seed_crs(par_id, b"pathwe/bench"), 0, 0, 0, LOGQ, Q)[:8]
+        lines.append("A[0][0][0][:8]=" + ",".join(str(x) for x in a0))
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--makefile", type=Path, default=Path(__file__).with_name("Makefile"))
+    ap.add_argument("--write-kat", type=Path, default=None, help="write the known answers to this file")
+    args = ap.parse_args()
+    out = generate_kats(args.makefile)
+    if args.write_kat:
+        args.write_kat.write_text(out)
+        print(f"wrote {args.write_kat} ({len(out)} bytes)")
+    else:
+        sys.stdout.write(out)
+
+
+if __name__ == "__main__":
+    main()

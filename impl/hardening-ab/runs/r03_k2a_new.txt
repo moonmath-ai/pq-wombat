@@ -1,0 +1,13 @@
+# ab_timing.sh run r03 set k2a code new commit 8a65d8a binary 29668d4e3e152732 cpu 2 order 'old new'
+# start 2026-12-11T15:13:00Z load averages 1.00 1.00 0.82
+params: K=2 DEPTH=20 (N=1048576 leaves) R=4 d=256 q=16770049 (2^24.00) b=2^8 ell=3 sigma_e=8.0 sigma*=2^17.94 PC=20 PSTAR=6
+ciphertext: 292.9 KB (both OT messages)
+expand pp from seed (SHAKE128): 0.33 ms; expanded size 72 KB
+digest of 1048576-bit database: 62.83 s (59.92 us per internal node)
+openings verify (and reject the flipped bit): yes
+admissibility: worst sigma_max / bound = 0.425 (admissible iff <= 1); check takes 0.9 ms per opening
+of which Gaussian error sampling: 4.341 ms
+Enc (both messages): 6.350 ms    Dec: 0.784 ms    witness NTT (cached): 0.815 ms
+noise: empirical std 350017 (2^18.42), predicted 351309 (2^18.42); max |noise| 1614599 = q/10.4
+decryption: 0 bit errors in 102400 decrypted bits; wrong-message bit error rate 0.501 (ideal 0.5)
+# end 2026-12-11T15:14:07Z exit 0 load averages 1.13 1.03 0.84; sibling cpu3 busy 0.000, other cpus busy 0.004

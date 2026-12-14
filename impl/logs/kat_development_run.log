@@ -1,0 +1,4 @@
+# The known-answer test (K1) of the development repository's full test suite at the code of the paper; it covered
+# every benchmark binary and library of that repository, including configurations that are not part of this release
+# (impl/test_kat.py checks the configurations of this release).
+PASS K1: 201 golden-vector checks on 21 pathwe_* binaries, 244 on 20 lot_* libraries; NOT checked here: pathwe_wc20s (73 GB set-up; run test_b2.py --wide)
